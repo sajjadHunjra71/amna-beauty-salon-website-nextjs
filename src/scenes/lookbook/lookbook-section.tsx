@@ -12,7 +12,7 @@ import { Arrow } from "@/components/ui/arrow";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-/** Frames at three depths: layer 0 moves with the strip, 1 a little faster, 2 slower (parallax). */
+/** Frames at three depths (layer 0 front, 1 and 2 drift up or down as the strip moves). */
 const FRAMES: { k: ImageKey; w: number; h: number; y: number; layer: 0 | 1 | 2; cap: string }[] = [
   { k: "bridal", w: 26, h: 62, y: 18, layer: 0, cap: "Pastel lehenga bride" },
   { k: "lipstick2", w: 16, h: 36, y: 8, layer: 1, cap: "Deep red lip" },
@@ -27,7 +27,8 @@ const FRAMES: { k: ImageKey; w: number; h: number; y: number; layer: 0 | 1 | 2; 
   { k: "styling2", w: 18, h: 44, y: 10, layer: 1, cap: "Soft curls" },
   { k: "bridal4", w: 24, h: 62, y: 20, layer: 0, cap: "Nath and gold" },
 ];
-const SPEED = [1, 1.18, 0.82];
+/** Depth: layers drift vertically at different rates while the strip moves (no overlapping frames). */
+const DRIFT = [0, -14, 12];
 
 /** Scene 7: lookbook. Vertical scroll drives a horizontal strip (pinned about 1.5 screens), no wheel hijack.
  *  Reduced motion: a native, keyboard-reachable swipe row with previous/next buttons. */
@@ -63,7 +64,7 @@ export function LookbookSection() {
       tl.to(track, { x: () => -dist(), duration: 1 }, 0);
       gsap.utils.toArray<HTMLElement>("[data-lb]", root).forEach((el) => {
         const layer = Number(el.dataset.layer);
-        if (layer) tl.to(el, { x: () => -dist() * (SPEED[layer] - 1), duration: 1 }, 0);
+        if (layer) tl.fromTo(el, { yPercent: -DRIFT[layer] / 2 }, { yPercent: DRIFT[layer] / 2, duration: 1 }, 0);
         // reveal each frame as it enters from the right
         const inner = el.querySelector("[data-lb-img]");
         gsap.fromTo(inner, { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.out", scrollTrigger: { trigger: el, containerAnimation: tl, start: "left 95%", end: "left 60%", scrub: true } });

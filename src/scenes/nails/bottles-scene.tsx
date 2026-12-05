@@ -73,7 +73,7 @@ export function BottlesScene({ focus, reveal, mobile }: BottlesProps) {
       g.scale.setScalar(s);
     });
     state.camera.position.x = lerp(state.camera.position.x, state.pointer.x * 0.25, Math.min(1, dt * 2));
-    state.camera.lookAt(0, mobile ? 0.7 : 1.2, 0);
+    state.camera.lookAt(0, mobile ? 1.3 : 1.2, 0);
   });
 
   return (
