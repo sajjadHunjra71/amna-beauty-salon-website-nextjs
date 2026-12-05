@@ -163,5 +163,30 @@
   "w": 1600,
   "h": 2240,
   "blur": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADwAQCdASoLABAAA4BaJZwAAueJmFRPmgAA/vkXGAiAzkxVcB4CFS0Vv+u924E0RwAAAA=="
+ },
+ "nails-art": {
+  "w": 1600,
+  "h": 2400,
+  "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoLABAAA4BaJZACdAELXAW9HBboAAD+0zvv3MPrRBDQelC+vzoQN9VkMn8A/KqAB8AOczJJNGQDhqDka9QqNW5ftIZtfb1rUPyEYpb7l9ZAsAAA"
+ },
+ "nails-burgundy": {
+  "w": 1600,
+  "h": 2000,
+  "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQAgCdASoNABAAA4BaJQBdgMWHem7eggzgAP3DaD10aYQzkwm5X+em5RyToyBeUvLvrsrMzoEtlX4/Ayn8zE+ioHbJySKth6Db1wPcdri/+LQ0UtMTvsSCwcRpnUp3GBenGTyUgAA="
+ },
+ "nails-chrome": {
+  "w": 1600,
+  "h": 2400,
+  "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQAgCdASoLABAAA4BaJbACdAYvXyp/cTUDx8AA/vR92vmaiQIb/5nvWZCHVOvwbcpyqHeDp07MuHdHCz+5eoo8eVgay2xY7WeNZQ4xikFTk7gc7CkWjtznx/U1racebwAAAA=="
+ },
+ "nails-gel": {
+  "w": 1600,
+  "h": 2553,
+  "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoKABAAA4BaJYgCdAEWzEZdoBhgAP62qtnaTNTZ1IGL8Q+HwWPc0Vx30kz8yFCJhrAqYca62H4Z3z7Z8JTgDi4Y/DNlflN0AAA="
+ },
+ "nails-long": {
+  "w": 1600,
+  "h": 2000,
+  "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoNABAAA4BaJQBOgCHgABFQMwAA/vN4ddDSCkzwnO3xR/NPjjfRAFyM/qzAzVwPMbdkR8gLAOUgZxBA2aTkSuoamYIxCc7FBrca3marUqQAAA=="
  }
 }
