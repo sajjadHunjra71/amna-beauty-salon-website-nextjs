@@ -11,6 +11,10 @@
   --color-gold: #d4af6a;
   --color-gold-soft: #ead7a8;
   --color-pink: #ff7ab8;
+  --color-burgundy: #4a0e1e;
+  --color-winered: #7a1f33;
+  --color-champagne: #d9b97a;
+  --color-nude: #d8bba5;
   --font-display: var(--font-cormorant), "Times New Roman", serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -27,7 +31,7 @@ html.lenis, html.lenis body { height: auto; }
 
 body {
   font-family: var(--font-sans);
-  background: var(--color-ink);
+  background: transparent;
   color: var(--color-ivory);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -82,3 +86,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 /* sections that WebGL paints: transparent once the shared canvas is live */
 html[data-gl="1"] .gl-section { background: transparent !important; }
+
+/* homepage colour journey: one fixed layer under the shared canvas; home sections are transparent */
+.journey { position: fixed; inset: 0; z-index: -1; background: var(--color-ink); pointer-events: none; }
+.tone-dark { color: var(--color-ivory); }
+.tone-light { color: var(--color-ink); color-scheme: light; }
+.pin-counter { font-variant-numeric: tabular-nums; letter-spacing: 0.2em; }
