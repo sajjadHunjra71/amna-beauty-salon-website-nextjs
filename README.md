@@ -2,7 +2,7 @@
 
 A premium, motion-led website for a bridal and beauty atelier in Lahore. The homepage plays like one continuous luxury beauty campaign: it opens on a real-time 3D makeup kit, the camera pushes through the brushes into a bridal portrait, and scrolling carries you through makeup, skin and hair, a nail atelier, the bridal journey and a lookbook, straight to booking. It stays fast, readable and search-friendly, with no scroll-jacking.
 
-**Live:** _coming with the first deploy_ · Built with Next.js 15, React Three Fiber, GSAP and Lenis.
+**Live:** [amna-beauty-salon-website-nextjs.vercel.app](https://amna-beauty-salon-website-nextjs.vercel.app) · Built with Next.js 15, React Three Fiber, GSAP and Lenis.
 
 ![The makeup kit opening](docs/media/kit-opening.gif)
 
