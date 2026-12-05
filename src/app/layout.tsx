@@ -59,9 +59,15 @@ function JsonLd() {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }
 
+const INTRO_PENDING = `try{if(location.pathname==="/"&&!sessionStorage.getItem("amna-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.dataset.introPending="1";setTimeout(function(){delete d.dataset.introPending},5000)}}catch(e){}`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${manrope.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${manrope.variable}`} suppressHydrationWarning>
+      <head>
+        {/* covers the homepage from first paint on a first visit, until the intro takes over (clears itself) */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_PENDING }} />
+      </head>
       <body>
         <JsonLd />
         <SmoothScroll>

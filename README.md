@@ -6,6 +6,12 @@ A premium, motion-led website for a bridal and beauty atelier in Lahore. The hom
 
 ![The makeup kit opening](docs/media/kit-opening.gif)
 
+## The welcome
+
+![The brush intro](docs/media/brush-intro.gif)
+
+On the first visit of a session, one rose-gold brush with thousands of soft instanced bristles glides in and draws a single arc around the centre, leaving a fine glitter trail along its real path (a GPU ring buffer of points, emitted by distance travelled). The trail gathers into a warm glow, the AMNA mark settles in gold with one light sweep, a quiet welcome appears, and the mark glides into the header as the page dissolves in. About four seconds, skippable (button or Esc), never shown with reduced motion, and a light logo-only version when WebGL is unavailable. It draws on the site's single shared WebGL canvas, so it adds no second context.
+
 ## The campaign, scene by scene
 
 | | |

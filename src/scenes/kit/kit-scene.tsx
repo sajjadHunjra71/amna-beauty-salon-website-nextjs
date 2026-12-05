@@ -5,6 +5,7 @@ import { useFrame } from "@react-three/fiber";
 import { Environment, Lightformer, PerspectiveCamera } from "@react-three/drei";
 import * as THREE from "three";
 import { Brush, type BrushKind } from "./brush";
+import { introState } from "@/scenes/intro/intro-config";
 import { Palette, Compact, Sponge, Puff } from "./palette";
 import { Particles } from "./particles";
 import { Portrait } from "./portrait";
@@ -43,6 +44,7 @@ export function KitScene({ intro, progress, mobile, detail, portrait, onReady }:
   const paletteLid = useRef<THREE.Group>(null);
   const compactLid = useRef<THREE.Group>(null);
   const rig = useRef<THREE.Group>(null);
+  const root = useRef<THREE.Group>(null);
   const cam = useRef<THREE.PerspectiveCamera>(null);
   const pans = useRef<THREE.MeshPhysicalMaterial[]>([]);
   const reveal = useRef(0);
@@ -56,6 +58,8 @@ export function KitScene({ intro, progress, mobile, detail, portrait, onReady }:
     if (frames.current++ === 2) onReady?.();
     const dt = captureStep(rawDt);
     clock.current += dt;
+    // hidden while the brush intro covers the page (the canvas is raised above it then)
+    if (root.current) root.current.visible = !introState.covering;
     const e = intro.current ?? 0;
     const p = progress.current ?? 0;
     const t = clock.current;
@@ -125,6 +129,7 @@ export function KitScene({ intro, progress, mobile, detail, portrait, onReady }:
       <directionalLight position={[3, 5, 6]} intensity={2.4} color="#ffe6cc" />
       <pointLight position={[-3, 1.5, 2.5]} intensity={8} color="#ff9fae" distance={9} />
 
+      <group ref={root}>
       <Portrait src={portrait.src} imgSize={portrait.size} reveal={reveal} />
 
       <group ref={rig}>
@@ -145,6 +150,7 @@ export function KitScene({ intro, progress, mobile, detail, portrait, onReady }:
         </group>
       </group>
       <Particles count={Math.round(5200 * detail)} powder={Math.round(260 * detail)} intro={intro} progress={progress} origin={puffWorld} />
+      </group>
     </>
   );
 }

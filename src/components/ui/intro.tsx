@@ -1,25 +1,31 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useLenis } from "@/components/providers/smooth-scroll";
+import { BeautyIntro } from "@/scenes/intro/beauty-intro";
+import { INTRO_DONE, INTRO_STYLE } from "@/scenes/intro/intro-config";
 
-export const INTRO_DONE = "amna:intro-done";
+export { INTRO_DONE };
 
-/** Approved logo film, first visit of a session only. Skippable; never shown with reduced motion. */
+const markDone = () => {
+  (window as unknown as { __amnaIntroDone?: boolean }).__amnaIntroDone = true;
+  window.dispatchEvent(new Event(INTRO_DONE));
+};
+
+/** First-visit intro: once per browser session, never with reduced motion, skippable.
+ *  Plays the brush intro by default; INTRO_STYLE = "film" switches back to the logo film. */
 export function Intro() {
   const [show, setShow] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
   const lenis = useLenis();
-  const done = useRef(false);
 
   useEffect(() => {
+    const force = new URLSearchParams(location.search).has("intro");
     const seen = sessionStorage.getItem("amna-intro");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (seen || reduce) {
-      (window as unknown as { __amnaIntroDone?: boolean }).__amnaIntroDone = true;
-      window.dispatchEvent(new Event(INTRO_DONE));
+    if ((seen && !force) || reduce) {
+      delete document.documentElement.dataset.introPending;
+      markDone();
       return;
     }
     sessionStorage.setItem("amna-intro", "1");
@@ -30,21 +36,30 @@ export function Intro() {
     if (show) lenis?.stop();
   }, [show, lenis]);
 
+  const handOver = useCallback(() => {
+    markDone();
+    lenis?.start();
+  }, [lenis]);
+  const close = useCallback(() => setShow(false), []);
+
+  if (!show) return null;
+  return INTRO_STYLE === "brush" ? <BeautyIntro onHandOver={handOver} onClose={close} /> : <FilmIntro onHandOver={handOver} onClose={close} />;
+}
+
+/** The original logo film, kept as an alternative intro. */
+function FilmIntro({ onHandOver, onClose }: { onHandOver: () => void; onClose: () => void }) {
+  const root = useRef<HTMLDivElement>(null);
+  const done = useRef(false);
+
+  useEffect(() => void delete document.documentElement.dataset.introPending, []);
+
   const finish = () => {
     if (done.current) return;
     done.current = true;
-    (window as unknown as { __amnaIntroDone?: boolean }).__amnaIntroDone = true;
-    window.dispatchEvent(new Event(INTRO_DONE));
-    lenis?.start();
-    gsap.to(root.current, {
-      clipPath: "inset(0 0 100% 0)",
-      duration: 1.1,
-      ease: "expo.inOut",
-      onComplete: () => setShow(false),
-    });
+    onHandOver();
+    gsap.to(root.current, { clipPath: "inset(0 0 100% 0)", duration: 1.1, ease: "expo.inOut", onComplete: onClose });
   };
 
-  if (!show) return null;
   return (
     <div
       ref={root}
@@ -54,7 +69,6 @@ export function Intro() {
       aria-label="Amna Beauty Salon intro"
     >
       <video
-        ref={video}
         className="h-full w-full object-cover md:w-auto md:object-contain"
         src="/media/amna-splash.mp4"
         poster="/media/amna-splash-poster.jpg"

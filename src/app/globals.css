@@ -92,3 +92,11 @@ html[data-gl="1"] .gl-section { background: transparent !important; }
 .tone-dark { color: var(--color-ivory); }
 .tone-light { color: var(--color-ink); color-scheme: light; }
 .pin-counter { font-variant-numeric: tabular-nums; letter-spacing: 0.2em; }
+
+/* Brush intro: the shared canvas is lifted above the velvet curtain while it plays. */
+html[data-intro] .gl-root { z-index: 81 !important; }
+/* Covers the page from first paint until the intro mounts (set by an inline script, self-clears). */
+html[data-intro-pending] body::after {
+  content: ""; position: fixed; inset: 0; z-index: 80;
+  background: radial-gradient(90% 70% at 50% 44%, #5a1426 0%, #3d0b19 48%, #1d0510 100%);
+}

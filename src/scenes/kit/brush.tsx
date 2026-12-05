@@ -4,13 +4,15 @@ import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { KIT } from "./materials";
 
-export type BrushKind = "powder" | "blush" | "fan";
+export type BrushKind = "powder" | "blush" | "fan" | "rosegold";
 
-type Spec = { handleLen: number; handleR: number; ferruleLen: number; ferruleR: number; tuft: number; fibres: number; base: string; tip: string; handle: string };
+type Spec = { handleLen: number; handleR: number; ferruleLen: number; ferruleR: number; tuft: number; fibres: number; base: string; tip: string; handle: string; metal?: boolean; ferrule?: string };
 
 const SPECS: Record<BrushKind, Spec> = {
   powder: { handleLen: 1.55, handleR: 0.055, ferruleLen: 0.38, ferruleR: 0.085, tuft: 0.62, fibres: 2600, base: "#2a1612", tip: "#efe1d3", handle: KIT.wine },
   blush: { handleLen: 1.45, handleR: 0.048, ferruleLen: 0.34, ferruleR: 0.07, tuft: 0.48, fibres: 1800, base: "#3a201a", tip: "#e7c4b4", handle: KIT.gold },
+  // intro hero brush: polished rose-gold handle, champagne ferrule, soft blush-tipped bristles
+  rosegold: { handleLen: 1.45, handleR: 0.066, ferruleLen: 0.42, ferruleR: 0.1, tuft: 0.6, fibres: 4200, base: "#6b3a33", tip: "#f6dccd", handle: "#e8b4a2", metal: true, ferrule: "#ecd09a" },
   fan: { handleLen: 1.35, handleR: 0.04, ferruleLen: 0.3, ferruleR: 0.06, tuft: 0.5, fibres: 1100, base: "#1c0f0d", tip: "#d9c2ad", handle: KIT.wine },
 };
 
@@ -57,7 +59,7 @@ function fibreGeo(base: string, tip: string) {
 }
 
 /** Brush with real instanced bristles, gold ferrule and lacquered handle. Origin = ferrule mouth, +y = bristles. */
-export function Brush({ kind, detail = 1 }: { kind: BrushKind; detail?: number }) {
+export function Brush({ kind, detail = 1, tuftRef }: { kind: BrushKind; detail?: number; tuftRef?: React.Ref<THREE.Group> }) {
   const s = SPECS[kind];
   const fibres = Math.round(s.fibres * detail);
   const inst = useRef<THREE.InstancedMesh>(null);
@@ -90,7 +92,7 @@ export function Brush({ kind, detail = 1 }: { kind: BrushKind; detail?: number }
         x = Math.cos(a) * rr * r0;
         z = Math.sin(a) * rr * r0;
         d = rr;
-        const splay = kind === "powder" ? 0.75 : 0.6;
+        const splay = kind === "blush" ? 0.6 : 0.75;
         dir.set(x / r0 * splay * rr, 1, z / r0 * splay * rr).normalize();
       }
       dir.x += (Math.random() - 0.5) * 0.06;
@@ -114,14 +116,16 @@ export function Brush({ kind, detail = 1 }: { kind: BrushKind; detail?: number }
   return (
     <group>
       <mesh geometry={geos.handle} position={[0, 0, 0]}>
-        <meshPhysicalMaterial color={s.handle} metalness={s.handle === KIT.gold ? 1 : 0.1} roughness={s.handle === KIT.gold ? 0.22 : 0.18} clearcoat={1} clearcoatRoughness={0.08} />
+        <meshPhysicalMaterial color={s.handle} metalness={s.metal || s.handle === KIT.gold ? 1 : 0.1} roughness={s.metal ? 0.2 : s.handle === KIT.gold ? 0.22 : 0.18} clearcoat={1} clearcoatRoughness={0.08} />
       </mesh>
       <mesh geometry={geos.ferrule} position={[0, -0.02, 0]}>
-        <meshStandardMaterial color={KIT.gold} metalness={1} roughness={0.2} />
+        <meshStandardMaterial color={s.ferrule ?? KIT.gold} metalness={1} roughness={0.2} />
       </mesh>
-      <instancedMesh ref={inst} args={[geos.fibre, undefined, fibres]} position={[0, s.ferruleLen - 0.03, 0]} frustumCulled={false}>
-        <meshStandardMaterial vertexColors roughness={0.62} metalness={0} />
-      </instancedMesh>
+      <group ref={tuftRef} position={[0, s.ferruleLen - 0.03, 0]}>
+        <instancedMesh ref={inst} args={[geos.fibre, undefined, fibres]} frustumCulled={false}>
+          <meshStandardMaterial vertexColors roughness={0.62} metalness={0} />
+        </instancedMesh>
+      </group>
     </group>
   );
 }

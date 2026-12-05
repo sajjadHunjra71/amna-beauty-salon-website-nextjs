@@ -73,7 +73,7 @@ export function Header() {
           }`}
         >
           <Link href="/" className="flex items-center gap-3" aria-label="Amna Beauty Salon, home">
-            <Image src="/brand/mark-96.webp" alt="" width={33} height={48} className="h-8 w-auto md:h-9" priority />
+            <Image src="/brand/mark-96.webp" alt="" width={33} height={48} className="h-8 w-auto md:h-9" priority data-brand-mark />
             <span className="leading-none">
               <span className="font-display block text-[1.25rem] tracking-[0.32em] md:text-[1.35rem]">AMNA</span>
               <span className="eyebrow block pt-1 !text-[0.52rem] !tracking-[0.42em] text-gold">Beauty Salon</span>

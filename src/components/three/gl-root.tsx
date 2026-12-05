@@ -33,7 +33,7 @@ export default function GLRoot() {
   if (!ok) return null;
   return (
     <Canvas
-      className="!fixed inset-0 !pointer-events-none"
+      className="gl-root !fixed inset-0 !pointer-events-none"
       style={{ position: "fixed", inset: 0, zIndex: 0 }}
       eventSource={typeof document !== "undefined" ? document.body : undefined}
       eventPrefix="client"
