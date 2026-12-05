@@ -15,7 +15,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const steps: { n: string; title: string; text: string; image: ImageKey | "video" }[] = [
   { n: "01", title: "Consultation", text: "Your joda, jewellery and references, mapped to your face and skin tone.", image: "bridal2" },
   { n: "02", title: "The trial", text: "A full trial, photographed in daylight and flash, refined until it feels like you.", image: "video" },
-  { n: "03", title: "The day", text: "Makeup, hair, dupatta setting and jewellery placement, calm and on time.", image: "bridal3" },
+  { n: "03", title: "The day", text: "Makeup, hair, dupatta setting and jewellery placement, calm and on time.", image: "bridalRed2" },
 ];
 
 const packages = [

@@ -3,8 +3,8 @@ import { Booking } from "@/components/sections/booking";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Book an Appointment",
-  description: "Request a bridal, makeup, hair, skin or nails appointment at Amna Beauty Salon, Lahore. We confirm on WhatsApp.",
+  title: "Book Bridal Makeup or a Salon Appointment",
+  description: "Request a bridal trial, party makeup, hair, facial or nails appointment in Gulberg, Lahore. We confirm your time on WhatsApp.",
   alternates: { canonical: "/book" },
 };
 
@@ -18,7 +18,7 @@ export default function BookPage() {
   return (
     <>
       <div className="chapter-wine pt-24" />
-      <Booking />
+      <Booking headingLevel="h1" />
       <section className="chapter-paper py-24">
         <div className="container-x grid gap-12 md:grid-cols-12">
           <h2 className="font-display text-4xl md:col-span-4">Before you visit</h2>

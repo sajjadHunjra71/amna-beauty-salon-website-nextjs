@@ -183,12 +183,12 @@ export function KitSection() {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-transparent md:bg-gradient-to-r md:from-ink/85 md:via-ink/10 md:to-transparent" data-kit-copy />
 
         <div data-kit-copy className="container-x relative z-10 flex h-full flex-col justify-end pb-16 md:justify-center md:pb-0">
-          <p className="eyebrow mb-6 text-gold">Bridal · Makeup · Hair · Nails · Skin, Lahore</p>
           <h1 id="hero-title" className="font-display max-w-[13ch] text-[clamp(3rem,8vw,8.2rem)] font-light leading-[0.92]">
+            <span className="eyebrow mb-6 block !leading-normal text-gold">Bridal makeup &amp; beauty studio · Gulberg, Lahore</span>
             The art of <em className="text-gold">your</em> most beautiful day.
           </h1>
           <p className="mt-7 max-w-md text-[1.02rem] leading-relaxed text-blush">
-            Bridal and beauty by appointment: considered looks, skin-first makeup and colour that suits you, in a calm private studio.
+            Bridal and party makeup, hair, skin and nails in a private studio. Every look is planned around your outfit, your skin and how you want to feel.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Magnetic>

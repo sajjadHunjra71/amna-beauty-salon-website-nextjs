@@ -6,7 +6,7 @@ import { Booking } from "@/components/sections/booking";
 import { img } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "The Atelier",
+  title: "About Our Gulberg Studio",
   description: "Inside Amna Beauty Salon: a private studio in Gulberg, Lahore, for bridal, makeup, hair and skin, built on hygiene, honesty and craft.",
   alternates: { canonical: "/about" },
 };

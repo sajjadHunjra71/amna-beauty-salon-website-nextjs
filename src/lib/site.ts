@@ -3,8 +3,8 @@ export const site = {
   short: "Amna",
   tagline: "Bridal, makeup, hair and skin atelier",
   description:
-    "Amna Beauty Salon is a luxury bridal and beauty atelier in Lahore: bridal and party makeup, hair colour and cutting, facials, mehndi, nails and lashes, by appointment.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://amna-beauty-salon.vercel.app",
+    "Bridal makeup in Gulberg, Lahore: barat, walima and nikkah looks with a full trial, plus party makeup, bridal hair, facials, mehndi and nails.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://amna-beauty-salon-website-nextjs.vercel.app",
   city: "Lahore",
   // Placeholder contact details: replace with the salon's real ones.
   address: {

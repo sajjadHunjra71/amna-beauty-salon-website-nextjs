@@ -22,9 +22,9 @@ const FRAMES: { k: ImageKey; w: number; h: number; y: number; layer: 0 | 1 | 2; 
   { k: "nails2", w: 14, h: 28, y: 12, layer: 2, cap: "Jewelled nail art" },
   { k: "haircolor", w: 24, h: 58, y: 22, layer: 0, cap: "Honey balayage" },
   { k: "jewel2", w: 15, h: 32, y: 60, layer: 1, cap: "Gold detail" },
-  { k: "bridal3", w: 22, h: 60, y: 14, layer: 0, cap: "Barat red" },
+  { k: "bridalRed2", w: 30, h: 56, y: 16, layer: 0, cap: "Barat red" },
   { k: "skin2", w: 16, h: 38, y: 52, layer: 2, cap: "Luminous skin" },
-  { k: "styling2", w: 18, h: 44, y: 10, layer: 1, cap: "Soft curls" },
+  { k: "hairSideBraid", w: 18, h: 44, y: 10, layer: 1, cap: "Pearl side braid" },
   { k: "bridal4", w: 24, h: 62, y: 20, layer: 0, cap: "Nath and gold" },
 ];
 /** Depth: layers drift vertically at different rates while the strip moves (no overlapping frames). */
@@ -78,7 +78,7 @@ export function LookbookSection() {
       <div>
         <p className="eyebrow text-gold">Lookbook</p>
         <h2 id="lookbook-title" data-chapter-heading className="font-display mt-4 text-[clamp(2.2rem,4.4vw,4.2rem)] font-light leading-[1]">
-          Bridal and beauty, <em className="text-gold">in motion</em>.
+          From mehndi to walima, <em className="text-gold">in motion</em>.
         </h2>
       </div>
       <Link href="/gallery" className="btn btn-ghost pointer-events-auto hidden md:inline-flex">

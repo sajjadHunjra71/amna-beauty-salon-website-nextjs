@@ -18,10 +18,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const s = getService((await params).slug);
   if (!s) return {};
   return {
-    title: `${s.name} in ${site.city}`,
-    description: `${s.summary} From ${formatPKR(s.from)} at ${site.name}.`,
+    title: `${s.name} in ${site.city}, from ${formatPKR(s.from)}`,
+    description: `${s.summary} ${s.kicker}. From ${formatPKR(s.from)} in Gulberg, ${site.city}.`.slice(0, 158),
     alternates: { canonical: `/services/${s.slug}` },
-    openGraph: { images: [{ url: img(s.image).srcLg }] },
+    openGraph: { title: `${s.name} in ${site.city}`, description: s.summary, images: [{ url: img(s.image).srcLg, alt: img(s.image).alt }] },
   };
 }
 
@@ -35,19 +35,28 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     "@type": "FAQPage",
     mainEntity: s.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
+  const crumbsLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+      { "@type": "ListItem", position: 2, name: "Services", item: `${site.url}/services` },
+      { "@type": "ListItem", position: 3, name: s.name, item: `${site.url}/services/${s.slug}` },
+    ],
+  };
   const serviceLd = {
     "@context": "https://schema.org",
     "@type": "Service",
     name: s.name,
     serviceType: s.name,
     description: s.summary,
-    provider: { "@type": "BeautySalon", name: site.name, url: site.url },
+    provider: { "@type": "BeautySalon", "@id": `${site.url}/#salon`, name: site.name, url: site.url },
     areaServed: site.city,
     offers: s.menu.map((m) => ({ "@type": "Offer", name: m.name, price: m.price, priceCurrency: "PKR" })),
   };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([serviceLd, faqLd]) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([serviceLd, faqLd, crumbsLd]) }} />
       <PageHero eyebrow={s.kicker} title={s.name} intro={s.intro} image={s.image}>
         <div className="mt-10 flex flex-wrap gap-8 text-sm">
           <div>

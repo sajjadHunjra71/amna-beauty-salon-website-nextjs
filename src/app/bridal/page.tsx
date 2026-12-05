@@ -9,14 +9,14 @@ import { getService, formatPKR } from "@/lib/services";
 import { img, type ImageKey } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "Bridal Makeup in Lahore",
-  description: "Barat, walima and nikkah bridal makeup with consultation, full trial, pre-bridal skin plan and on-the-day styling at Amna Beauty Salon, Lahore.",
+  title: { absolute: "Bridal Makeup in Lahore | Barat, Walima & Nikkah" },
+  description: "Bridal makeup in Lahore with a consultation, full trial, pre-bridal skin plan, bridal hairstyling and dupatta setting. Long-wear looks built for flash.",
   alternates: { canonical: "/bridal" },
 };
 
 const events: { name: string; mood: string; image: ImageKey }[] = [
   { name: "Mehndi", mood: "Playful colour, fresh skin, flowers in the hair.", image: "mehndi" },
-  { name: "Barat", mood: "Deep reds, gold, a sculpted face that holds all night.", image: "bridal3" },
+  { name: "Barat", mood: "Deep reds, gold, a sculpted face that holds all night.", image: "bridalRed" },
   { name: "Walima", mood: "Soft glam, luminous skin, pastels and pearls.", image: "bridal" },
   { name: "Nikkah", mood: "Minimal and radiant, made for daylight.", image: "sari" },
 ];

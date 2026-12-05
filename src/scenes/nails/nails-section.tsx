@@ -108,6 +108,7 @@ export function NailsSection() {
             <h2 id="nails-title" data-chapter-heading className="font-display mt-3 text-[clamp(2.2rem,4.4vw,4.4rem)] font-light leading-[0.98] md:mt-5">
               Five shades, <em className="text-winered">quietly</em> perfect.
             </h2>
+            <p className="mt-4 hidden max-w-sm text-[0.95rem] leading-relaxed text-ink/70 md:block">Gel manicures, spa pedicures, extensions and fine nail art, with sterilised tools every time.</p>
           </div>
           <div className="absolute inset-x-0 bottom-3 flex justify-center gap-1 md:bottom-10" role="group" aria-label="Choose a shade">
             {SHADES.map((s, i) => (

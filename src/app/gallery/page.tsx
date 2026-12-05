@@ -4,8 +4,8 @@ import { GalleryRing } from "@/components/sections/gallery-ring";
 import { GalleryGrid } from "@/components/sections/gallery-grid";
 
 export const metadata: Metadata = {
-  title: "Gallery",
-  description: "Bridal, party makeup, hair colour, mehndi and nails: a lookbook of the styles we create at Amna Beauty Salon, Lahore.",
+  title: "Bridal Makeup & Hairstyle Gallery",
+  description: "Barat reds, walima soft glam, bridal hairstyles, balayage, mehndi and nail art: real looks from our Gulberg, Lahore studio.",
   alternates: { canonical: "/gallery" },
 };
 

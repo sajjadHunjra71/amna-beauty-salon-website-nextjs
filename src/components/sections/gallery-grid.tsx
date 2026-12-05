@@ -10,10 +10,10 @@ gsap.registerPlugin(Flip);
 
 const filters: { id: string; label: string; keys: ImageKey[] }[] = [
   { id: "all", label: "All", keys: Object.keys(imageSources).filter((k) => !["interior2", "products", "products2", "tools"].includes(k)) as ImageKey[] },
-  { id: "bridal", label: "Bridal", keys: ["hero", "bridal", "bridal2", "bridal3", "bridal4", "sari", "jewel", "jewel2"] },
+  { id: "bridal", label: "Bridal", keys: ["bridalRed", "bridalRed2", "hero", "bridal", "bridal2", "bridal3", "bridal4", "sari", "jewel", "jewel2"] },
   { id: "makeup", label: "Makeup", keys: ["party", "party2", "party3", "lashes", "lipstick", "lipstick2"] },
-  { id: "hair", label: "Hair", keys: ["haircolor", "haircolor2", "haircut", "styling", "styling2"] },
-  { id: "skin", label: "Skin & nails", keys: ["facial", "facial2", "facial3", "skin", "skin2", "nails", "nails2", "mehndi", "mehndi2"] },
+  { id: "hair", label: "Hair", keys: ["hairUpdo", "hairSideBraid", "hairCurlsTikka", "hairLowBun", "hairBraidPearls", "hairWavesPins", "haircolor", "haircolor2", "haircut", "styling", "styling2"] },
+  { id: "skin", label: "Skin & nails", keys: ["facial", "facial2", "facial3", "skin", "skin2", "manicure", "pedicure", "nails", "nails2", "mehndi", "mehndi2"] },
 ];
 
 export function GalleryGrid() {

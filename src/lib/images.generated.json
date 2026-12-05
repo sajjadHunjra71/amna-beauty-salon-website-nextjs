@@ -188,5 +188,55 @@
   "w": 1600,
   "h": 2000,
   "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoNABAAA4BaJQBOgCHgABFQMwAA/vN4ddDSCkzwnO3xR/NPjjfRAFyM/qzAzVwPMbdkR8gLAOUgZxBA2aTkSuoamYIxCc7FBrca3marUqQAAA=="
+ },
+ "bridal-red-1": {
+  "w": 1536,
+  "h": 1024,
+  "blur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwAgCdASoQAAsAA4BaJbACdAYt9OMgVpkIAADMVWGQkSBJ0627XE7652zttxaOWgYuLT1guK4RyfvHIrgC26upNU+lS9t/60UYTP0MJFuqLYtdAusG7om8xGI8qf0SznbxDrX+0E6kPh4FtU2ZNW9XrYADcc2RvM8hnAAA"
+ },
+ "bridal-red-2": {
+  "w": 1536,
+  "h": 1024,
+  "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQAgCdASoQAAsAA4BaJbACdAYuRMOLH2K/AAAAziZE96xsw7vBfQMWMtybooowELpU4f1lUxlD/LlIOZyo8zFk9nUd2sgK/CeAJmXXqna1UtQq/WEymGeMjrRWzVMgP+yO9l5tzomih7Yhg7s7RaZfAPEAAA=="
+ },
+ "hair-braid-pearls": {
+  "w": 715,
+  "h": 405,
+  "blur": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAQCdASoQAAkAA4BaJQBOgBazcUHogAD+aWqxW1MJTNTVdwcLOaMT6f18o9VqUOGuwmYq3aixHTqLJBu4/JsNjiEr4X4QgOuZEIITfR3gAA=="
+ },
+ "hair-curls-tikka": {
+  "w": 715,
+  "h": 405,
+  "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAQCdASoQAAkAA4BaJYwCdAClzwHwAAD9xWwxMNmcxVeyJvjnpztTZaISyPnnA1UVM8gt4OGJ12w/VD4nkwcBbQhv15XUDPtlrveiMdS6fZopWN9o6J4UgAA="
+ },
+ "hair-low-bun": {
+  "w": 715,
+  "h": 405,
+  "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoQAAkAA4BaJQBOgBtwMbU14AD+4UK9536YQh+sqCZ7LJKCqO6HOe4Pqk3mN3FkrXFlU68aMk5jJePALdEgGaVL61OoJ+Y4QAA="
+ },
+ "hair-side-braid": {
+  "w": 1066,
+  "h": 1599,
+  "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwAgCdASoLABAAA4BaJZACdAEQdp/BKDKygAD7vJscsQKcrMtBtSzJ0Uu1SyvxSDnABRP7xi20+fRNSW1RSqYSijViHcJn46NP0jeml/vl5M9PZYSb0UO/9L4znbYq/ggmtNuAAAA="
+ },
+ "hair-updo": {
+  "w": 800,
+  "h": 1600,
+  "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoIABAAA4BaJZACdAD0KkPEuAAA/sJslTykdu42H9tSYsKjnmwo2qPE+MkJOjE7NTKs7aYVILIujOjKI4Ms3JiN+rwiJj0aZFqK1AAA"
+ },
+ "hair-waves-pins": {
+  "w": 715,
+  "h": 405,
+  "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAQCdASoQAAkAA4BaJYwCdADMtfOIAAD4RVSzucZCY/9uBeNB+b2ltMX6sSL0XT6KjJW+f3MikRe0D6dt9c0+NTAqby7WzY3MF4sX0sFQIYIt7MA81bwAAAA="
+ },
+ "manicure": {
+  "w": 1066,
+  "h": 1599,
+  "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAQCdASoLABAAA4BaJYgCdAEOOsurAAD+rcFwhXjloKfkZ2Sld7wuBjr0gvCmJtu8W8pFhoDV//L7qGJk/97t9SVDhtzjYsWm2MGxWB5PAzQl0zJ4jDRnZQDoB9UoAAA="
+ },
+ "pedicure": {
+  "w": 1066,
+  "h": 1599,
+  "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABwAgCdASoLABAAA4BaJQBOgMYTz9SsNXc6GPQAAP7f9SzjbCvucgd4aFcrXkPIhmiSw3Aqh/+RcNeNqs2ksSyGzsDcebyi37AINL4glOVkOd94sZAOG7qUXgidW3Ggz9Ex8kAA"
  }
 }

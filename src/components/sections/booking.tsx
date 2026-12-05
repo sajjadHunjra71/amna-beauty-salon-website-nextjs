@@ -7,7 +7,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { Arrow } from "@/components/ui/arrow";
 
 /** Booking request: builds a WhatsApp message (no backend, no stored data). */
-export function Booking({ compact = false }: { compact?: boolean }) {
+export function Booking({ compact = false, headingLevel = "h2" }: { compact?: boolean; headingLevel?: "h1" | "h2" }) {
   const [form, setForm] = useState({ name: "", service: services[0].name, date: "", note: "" });
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -22,7 +22,7 @@ export function Booking({ compact = false }: { compact?: boolean }) {
       <div className="container-x grid gap-16 md:grid-cols-12">
         <div className="md:col-span-5">
           <p className="eyebrow text-gold">Appointments</p>
-          <Reveal as={compact ? "h2" : "h2"} className="font-display mt-5 text-[clamp(2.6rem,5vw,4.8rem)] font-light leading-[0.98]">
+          <Reveal as={headingLevel} className="font-display mt-5 text-[clamp(2.6rem,5vw,4.8rem)] font-light leading-[0.98]">
             Reserve <em className="text-gold">your</em> chair.
           </Reveal>
           <p className="mt-6 max-w-sm leading-relaxed text-blush">

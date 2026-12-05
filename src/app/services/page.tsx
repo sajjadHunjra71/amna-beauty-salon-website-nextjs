@@ -8,8 +8,8 @@ import { Arrow } from "@/components/ui/arrow";
 import { Booking } from "@/components/sections/booking";
 
 export const metadata: Metadata = {
-  title: "Services & Prices",
-  description: "Bridal and party makeup, hair colour and cutting, facials, mehndi, nails, lashes and brows at Amna Beauty Salon, Lahore. Prices in PKR.",
+  title: "Salon Services & Prices in Lahore",
+  description: "Bridal and party makeup, bridal hairstyling, balayage, pre-bridal facials, mehndi, manicure, pedicure and lashes in Gulberg, Lahore. Prices in PKR.",
   alternates: { canonical: "/services" },
 };
 

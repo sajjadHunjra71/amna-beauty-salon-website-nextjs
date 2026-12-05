@@ -23,7 +23,7 @@ export const services: Service[] = [
     summary: "Long-wear, camera-true bridal looks built around your outfit, jewellery and skin.",
     from: 85000,
     duration: "4 to 5 hours",
-    image: "bridal",
+    image: "bridalRed",
     detail: "bridal2",
     intro:
       "Your bridal look starts weeks before the day. We meet for a consultation and a full trial, match tones to your joda and jewellery, and plan skin prep so the makeup sits like skin under every light, from the stage to the camera flash.",
@@ -42,6 +42,7 @@ export const services: Service[] = [
     faq: [
       { q: "How early should I book bridal makeup?", a: "Two to three months ahead for wedding season (October to March). Your trial is usually four to six weeks before the day." },
       { q: "Do you travel to the venue?", a: "Yes, within Lahore for bridal bookings, with a travel charge depending on the location." },
+      { q: "Is the bridal trial included?", a: "The trial is booked separately and its price is adjusted against your bridal package when you confirm." },
     ],
   },
   {
@@ -101,8 +102,8 @@ export const services: Service[] = [
     summary: "Precision cuts shaped to your face, and blow-dries that hold all evening.",
     from: 3500,
     duration: "45 to 90 minutes",
-    image: "haircut",
-    detail: "styling",
+    image: "hairUpdo",
+    detail: "hairSideBraid",
     intro:
       "Every cut starts with how you wear your hair day to day. We shape for movement and face, then finish with a blow-dry or curls that last.",
     steps: [
@@ -112,12 +113,16 @@ export const services: Service[] = [
       { title: "Finish", text: "Blow-dry, waves or curls." },
     ],
     menu: [
+      { name: "Bridal hairstyling (curls, bun or braid)", price: 15000, note: "With trial; maang tikka, flowers or pins set in" },
       { name: "Signature cut and blow-dry", price: 6500 },
       { name: "Trim", price: 3500 },
       { name: "Blow-dry", price: 4000 },
       { name: "Curls / waves", price: 5000 },
     ],
-    faq: [{ q: "Do you cut curly hair?", a: "Yes, curly hair is cut dry, curl by curl, to keep its shape." }],
+    faq: [
+      { q: "Do you cut curly hair?", a: "Yes, curly hair is cut dry, curl by curl, to keep its shape." },
+      { q: "Which bridal hairstyle suits a heavy dupatta?", a: "A low bun or a soft side braid holds a heavy dupatta best. Open curls suit lighter dupattas and walima looks. We decide at your trial." },
+    ],
   },
   {
     slug: "facials-skin",
@@ -171,12 +176,12 @@ export const services: Service[] = [
   {
     slug: "nails",
     name: "Nails",
-    kicker: "Gel, extensions, nail art",
-    summary: "Clean, long-wearing manicures and nail art in a calm, hygienic studio.",
+    kicker: "Manicure, pedicure, gel, nail art",
+    summary: "Gel manicures, spa pedicures, extensions and nail art in a calm, hygienic studio.",
     from: 3000,
     duration: "45 to 120 minutes",
-    image: "nails",
-    detail: "nails2",
+    image: "manicure",
+    detail: "pedicure",
     intro:
       "Hygienic, unhurried nail care: sterilised tools, careful cuticle work and gel colour that lasts, with extensions and fine nail art for events.",
     steps: [
@@ -188,10 +193,14 @@ export const services: Service[] = [
     menu: [
       { name: "Gel manicure", price: 4500 },
       { name: "Classic manicure", price: 3000 },
+      { name: "Spa pedicure with rose soak", price: 4500 },
       { name: "Extensions", price: 9000 },
       { name: "Nail art (per set)", price: 2500 },
     ],
-    faq: [{ q: "How long does gel last?", a: "Two to three weeks with normal wear." }],
+    faq: [
+      { q: "How long does gel last?", a: "Two to three weeks with normal wear." },
+      { q: "Are your tools sterilised?", a: "Yes. Metal tools are sterilised after every client and files and buffers are single-use." },
+    ],
   },
   {
     slug: "lashes-brows",

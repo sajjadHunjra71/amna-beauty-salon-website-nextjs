@@ -19,12 +19,14 @@ const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", displa
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} | Bridal & Beauty Atelier in ${site.city}`, template: `%s | ${site.name}` },
+  title: { default: `Bridal Makeup & Beauty Salon in ${site.city} | ${site.name}`, template: `%s | ${site.name}` },
   description: site.description,
   applicationName: site.name,
-  keywords: ["bridal makeup Lahore", "beauty salon Lahore", "party makeup", "balayage Lahore", "facials", "mehndi artist", "Amna Beauty Salon"],
-  openGraph: { type: "website", siteName: site.name, locale: "en_PK", url: "/", images: [{ url: "/og.jpg", width: 1200, height: 630 }] },
-  twitter: { card: "summary_large_image" },
+  keywords: ["bridal makeup Lahore", "bridal makeup artist Lahore", "beauty salon Gulberg", "beauty salon Lahore", "party makeup Lahore", "mehndi makeup", "walima makeup", "nikkah makeup", "bridal hairstyles", "balayage Lahore", "pre-bridal facial Lahore", "mehndi artist Lahore", "gel nails Lahore", "pedicure Lahore", "Amna Beauty Salon"],
+  openGraph: { type: "website", siteName: site.name, locale: "en_PK", url: "/", title: `Bridal Makeup & Beauty Salon in ${site.city}`, description: site.description, images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Amna Beauty Salon, bridal makeup in Lahore" }] },
+  twitter: { card: "summary_large_image", title: `Bridal Makeup & Beauty Salon in ${site.city} | ${site.name}`, description: site.description },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
+  category: "beauty",
   alternates: { canonical: "/" },
 };
 
@@ -35,13 +37,18 @@ function JsonLd() {
   const data = {
     "@context": "https://schema.org",
     "@type": "BeautySalon",
+    "@id": `${site.url}/#salon`,
     name: site.name,
+    logo: `${site.url}/brand/logo-600.webp`,
+    slogan: "The art of your most beautiful day.",
     url: site.url,
     description: site.description,
     image: `${site.url}/og.jpg`,
     priceRange: "PKR 1,500 to 85,000",
-    areaServed: site.city,
-    address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: "PK" },
+    areaServed: { "@type": "City", name: site.city },
+    address: { "@type": "PostalAddress", addressLocality: site.city, addressRegion: site.address.region, addressCountry: "PK" },
+    currenciesAccepted: "PKR",
+    knowsAbout: ["Bridal makeup", "Party makeup", "Bridal hairstyling", "Balayage", "Pre-bridal facials", "Mehndi", "Manicure and pedicure"],
     openingHoursSpecification: site.hours
       .filter((h) => h.spec.length)
       .map((h) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: h.spec, opens: h.opens, closes: h.closes })),

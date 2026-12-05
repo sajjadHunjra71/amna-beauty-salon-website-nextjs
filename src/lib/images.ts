@@ -41,6 +41,17 @@ export const imageSources = {
   nailsChrome: { file: "nails-chrome", alt: "Champagne chrome almond nails holding a sprig of flowers", unsplash: "photo-1736434518489-0eb84070017f" },
   nailsArt: { file: "nails-art", alt: "Soft pink nail art with fine gold details", unsplash: "photo-1769687209448-025548dfca8b" },
   nailsLong: { file: "nails-long", alt: "Long red gel extensions with gold rings by the sea", unsplash: "photo-1756617109619-ae1d259ca452" },
+  // Salon's own imagery (supplied by the salon, no third-party licence)
+  bridalRed: { file: "bridal-red-1", alt: "Pakistani bride in deep red and gold with kundan jewellery, maang tikka and bridal mehndi", own: true },
+  bridalRed2: { file: "bridal-red-2", alt: "Bride in a red embroidered dupatta with a pearl and ruby choker and red bangles", own: true },
+  hairCurlsTikka: { file: "hair-curls-tikka", alt: "Soft bridal curls with a maang tikka and gold jhumkay", own: true },
+  hairLowBun: { file: "hair-low-bun", alt: "Low bridal bun finished with fresh roses and baby's breath", own: true },
+  hairBraidPearls: { file: "hair-braid-pearls", alt: "Loose side braid threaded with pearls", own: true },
+  hairWavesPins: { file: "hair-waves-pins", alt: "Open wavy curls with gold hair pins", own: true },
+  hairUpdo: { file: "hair-updo", alt: "Textured updo with pearl hair pins and soft face-framing strands", own: true },
+  hairSideBraid: { file: "hair-side-braid", alt: "Voluminous side braid with gold leaf pins and pearls", own: true },
+  manicure: { file: "manicure", alt: "Nail technician shaping a client's nails beside pink polishes", own: true },
+  pedicure: { file: "pedicure", alt: "Pedicure with a rose-petal foot soak and pink nail lacquer", own: true },
 } as const;
 
 export type ImageKey = keyof typeof imageSources;
