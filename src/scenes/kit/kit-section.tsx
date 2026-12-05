@@ -43,7 +43,7 @@ function KitPoster({ hidden }: { hidden: boolean }) {
   const { props: m } = getImageProps({ ...common, src: "/media/kit-poster-m.webp" });
   return (
     <picture>
-      <source media="(min-width: 768px)" srcSet={d.srcSet} sizes="100vw" />
+      <source media="(min-width: 768px)" srcSet={d.srcSet ?? d.src} sizes="100vw" />
       {/* eslint-disable-next-line jsx-a11y/alt-text */}
       <img {...m} className={`object-cover object-top transition-opacity duration-500 ${hidden ? "opacity-0" : ""}`} />
     </picture>

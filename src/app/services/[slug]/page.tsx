@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 import { PageHero } from "@/components/ui/page-hero";
 import { Arrow } from "@/components/ui/arrow";
 import { Booking } from "@/components/sections/booking";
+import { LookSwitcher } from "@/components/sections/look-switcher";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -138,6 +139,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
       </section>
+      {s.slug === "party-makeup" && <LookSwitcher />}
       <Booking />
     </>
   );

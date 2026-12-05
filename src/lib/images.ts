@@ -35,6 +35,12 @@ export const imageSources = {
   products2: { file: "products-8", alt: "Amber cosmetic bottles in low light", unsplash: "photo-1631730359585-38a4935cbec4" },
   lipstick: { file: "lipstick-5", alt: "Red lipsticks on a dark surface", unsplash: "photo-1760860992755-c432351d47e9" },
   lipstick2: { file: "lipstick-7", alt: "Portrait with a deep red lip", unsplash: "photo-1767732337868-335e85582d0b" },
+  // Nail atelier (Unsplash licence, free): processed on the Mac from raw/nails into /public/images
+  nailsBurgundy: { file: "nails-burgundy", alt: "Burgundy gloss manicure with gold detail and gold rings", unsplash: "photo-1586973762963-9c610b87803d" },
+  nailsGel: { file: "nails-gel", alt: "Nude pink gel manicure resting on soft white fur", unsplash: "photo-1643648854897-7b5845b4c04c" },
+  nailsChrome: { file: "nails-chrome", alt: "Champagne chrome almond nails holding a sprig of flowers", unsplash: "photo-1736434518489-0eb84070017f" },
+  nailsArt: { file: "nails-art", alt: "Soft pink nail art with fine gold details", unsplash: "photo-1769687209448-025548dfca8b" },
+  nailsLong: { file: "nails-long", alt: "Long red gel extensions with gold rings by the sea", unsplash: "photo-1756617109619-ae1d259ca452" },
 } as const;
 
 export type ImageKey = keyof typeof imageSources;

@@ -6,7 +6,7 @@ export const chapters = [
   { id: "nails", label: "Nails", bg: "#ecd6cc" },
   { id: "bridal", label: "Bridal", bg: "#3b0a1f" },
   { id: "lookbook", label: "Lookbook", bg: "#14040f" },
-  { id: "book", label: "Book", bg: "#f4eee6" },
+  { id: "book", label: "Book", bg: "#3b0a1f" },
 ] as const;
 
 export type ChapterId = (typeof chapters)[number]["id"];

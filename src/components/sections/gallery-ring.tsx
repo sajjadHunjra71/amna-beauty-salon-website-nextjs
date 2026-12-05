@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { GalleryRingView } from "@/components/three/lazy-views";
 import { useRingControl } from "@/components/three/use-ring-control";
 import { hasWebGL } from "@/lib/webgl";
+import { useGLActive } from "@/lib/motion/use-gl-active";
 import { img, type ImageKey } from "@/lib/images";
 import { Reveal } from "@/components/ui/reveal";
 import { Arrow } from "@/components/ui/arrow";
@@ -20,6 +21,7 @@ export function GalleryRing() {
     setGl(hasWebGL());
     setMobile(window.matchMedia("(max-width: 767px)").matches);
   }, []);
+  useGLActive(stage, gl);
   const { rotation, velocity } = useRingControl(stage, galleryKeys.length, { snap: false, drift: 0.06, sensitivity: 0.004 });
   const items = useMemo(
     () => galleryKeys.map((k) => {

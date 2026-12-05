@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -10,6 +10,21 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 /** Film seen through the letters, then the type opens up until the film fills the screen. */
 export function CraftFilm() {
   const ref = useRef<HTMLElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  // load and play only near the viewport (preload none), pause when away
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) v.play().catch(() => {});
+        else v.pause();
+      },
+      { rootMargin: "50% 0px 50% 0px" },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
   useGSAP(
     () => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -24,9 +39,9 @@ export function CraftFilm() {
     { scope: ref },
   );
   return (
-    <section ref={ref} className="relative h-[220vh] bg-ink" aria-label="Skin first">
+    <section ref={ref} className="relative h-[150vh] bg-ink" aria-label="Skin first">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
-        <video className="absolute inset-0 h-full w-full object-cover" src="/video/makeup-base-brush.mp4" muted loop playsInline autoPlay preload="metadata" aria-hidden />
+        <video ref={video} className="absolute inset-0 h-full w-full object-cover" src="/video/makeup-base-brush.mp4" poster="/video/makeup-base-brush.jpg" muted loop playsInline preload="none" aria-hidden />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-ink/30" />
         {/* knockout: ink plate, white type, multiply blend = film shows only through the letters */}
         <div data-knock className="absolute inset-0 flex origin-[50%_48%] items-center justify-center bg-ink mix-blend-multiply will-change-transform">

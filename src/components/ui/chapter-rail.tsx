@@ -27,7 +27,7 @@ export function ChapterRail() {
       cancelAnimationFrame(raf);
     };
   }, []);
-  const light = cur === "skin" || cur === "nails" || cur === "book";
+  const light = cur === "skin" || cur === "nails";
   return (
     <nav aria-label="Chapters" className={`fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 lg:block ${light ? "text-ink" : "text-ivory"} transition-colors duration-500`}>
       <span className="absolute right-[5px] top-0 h-full w-px bg-current opacity-20" aria-hidden />
